@@ -1,0 +1,39 @@
+services:
+   accounts:
+      image: "kamal9/accounts:v1"
+      container_name: "accounts-ms"
+      ports:
+         - "8080:8080"
+      deploy:
+         resources:
+            limits:
+               memory: 700m
+      networks:
+         - krbank
+   loans:
+      image: "kamal9/loans:v1"
+      container_name: "loans-ms"
+      ports:
+         - "8090:8090"
+      deploy:
+         resources:
+            limits:
+               memory: 700m
+      networks:
+         - krbank         
+   cards:
+      image: "kamal9/cards:v1"
+      container_name: "cards-ms"
+      ports:
+         - "9000:9000"
+      deploy:
+         resources:
+            limits:
+               memory: 700m     
+      networks:
+         - krbank
+networks:
+   krbank:
+      driver: "bridge"
+               
+               
